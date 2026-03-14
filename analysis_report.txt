@@ -1,0 +1,180 @@
+Caesar Cipher Frequency Analysis – Experimental Report
+
+1. Introduction
+
+This report analyzes the performance of three distance metrics used to break the Caesar cipher using frequency analysis:
+
+- Chi-Squared Distance
+- Cosine Distance
+- Euclidean Distance
+
+The goal of the experiment was to determine how accurately each method can identify the correct shift used to encrypt a message. The experiments were performed using texts of different lengths and various shift values.
+
+
+2. Testing Methodology
+
+To evaluate the algorithms, multiple texts were encrypted using the Caesar cipher with different shift values (5, 13, and 19). The encrypted texts were then automatically decrypted using the implemented frequency analysis system.
+
+Three different text sizes were used:
+
+Short text: 10–20 characters
+Medium text: 50–100 characters
+Long text: 200+ characters
+
+For each test case, the program calculated the histogram of letter frequencies and compared it with the standard English letter distribution using the three distance metrics.
+
+
+3. Test Results
+
+Test Case 1 – Short Text
+
+Original Text:
+HELLO WORLD TEST
+
+Shift Used:
+5
+
+Encrypted Text:
+MJQQT BTWQI YJXY
+
+Results:
+
+Method          Predicted Shift     Correct
+-------------------------------------------
+Chi-Squared     5                   Yes
+Cosine          5                   Yes
+Euclidean       8                   No
+
+Observation:
+Short texts do not contain enough letters to produce a reliable frequency distribution. Because of this, Euclidean distance produced an incorrect shift in this case.
+
+
+Test Case 2 – Medium Text
+
+Original Text:
+Cryptography is the study of secure communication techniques.
+
+Shift Used:
+13
+
+analysis_report.txt
+Results:
+
+Method          Predicted Shift     Correct
+-------------------------------------------
+Chi-Squared     13                  Yes
+Cosine          13                  Yes
+Euclidean       13                  Yes
+
+Observation:
+With medium-length text, the letter frequency distribution becomes more stable, allowing all three methods to correctly determine the shift.
+
+
+Test Case 3 – Long Text (200+ characters)
+
+Original Text:
+The quick brown fox jumps over the lazy dog. Frequency analysis works better when longer texts are used because the statistical distribution of letters becomes more accurate.
+
+Shift Used:
+5
+
+Results:
+
+Method          Predicted Shift     Correct
+-------------------------------------------
+Chi-Squared     5                   Yes
+Cosine          5                   Yes
+Euclidean       5                   Yes
+
+Observation:
+For longer texts, all three methods consistently identified the correct shift because the letter frequency distribution closely matches the expected English distribution.
+
+
+4. Comparison of Distance Metrics
+
+Chi-Squared Distance
+
+Chi-Squared distance compares the observed letter frequencies in the decrypted text with the expected frequencies in English.
+
+Advantages:
+- Most accurate overall
+- Commonly used in classical cryptanalysis
+- Performs very well with medium and long texts
+
+Disadvantages:
+- Less reliable for very short texts
+
+
+Cosine Distance
+
+Cosine distance measures the angle between two frequency vectors.
+
+Advantages:
+- Good at measuring similarity between distributions
+- Performs well with medium and long texts
+
+Disadvantages:
+- Slightly less precise than Chi-Squared in some cases
+
+
+Euclidean Distance
+
+Euclidean distance measures the straight-line distance between two frequency vectors.
+
+Advantages:
+- Simple and easy to implement
+
+Disadvantages:
+- Sensitive to magnitude differences
+- Less reliable for short texts
+
+
+5. Influence of Text Structure
+
+The structure of the text significantly affects the accuracy of frequency analysis. If a text contains an unusual distribution of letters, the algorithm may fail to determine the correct shift.
+
+Examples of problematic cases include:
+
+Very short text:
+HELLO
+
+Highly repetitive text:
+AAAAAAAAAAAAAAA
+
+Texts with limited letter variety can produce misleading histograms, which makes the comparison with the English distribution less reliable.
+
+
+6. Errors and Anomalies
+
+Errors mainly occurred in the following situations:
+
+1. Very short texts
+   Short texts contain too few characters to represent the statistical properties of English.
+
+2. Repetitive text patterns
+   If a text contains many repetitions of a single letter, the frequency distribution becomes heavily biased.
+
+3. Unusual letter distributions
+   If common English letters like E, T, or A appear rarely in the text, frequency analysis may produce incorrect results.
+
+
+7. Summary of Observations
+
+The results of the experiments can be summarized as follows:
+
+Text Length        Chi-Squared     Cosine      Euclidean
+---------------------------------------------------------
+Short Text         Usually correct Usually correct Sometimes wrong
+Medium Text        Correct         Correct      Correct
+Long Text          Correct         Correct      Correct
+
+The accuracy of all methods improves significantly as the text length increases.
+
+
+8. Conclusion
+
+Frequency analysis is an effective technique for breaking the Caesar cipher when sufficient text is available. Among the tested methods, Chi-Squared distance consistently produced the most accurate results and proved to be the most reliable metric.
+
+Cosine distance also performed well and produced results similar to Chi-Squared in most cases. Euclidean distance worked correctly for longer texts but was more prone to errors when the text was short.
+
+Overall, the experiments demonstrate that the success of frequency analysis depends heavily on the length and structure of the encrypted text. When the text contains enough characters, the statistical properties of the language allow the correct shift to be identified reliably.
